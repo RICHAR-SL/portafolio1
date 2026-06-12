@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probador de Accesorios AR Realtime</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div class="workspace">
+        
+        <div class="sidebar">
+            <div class="brand">
+                <h2>Probador AR v2</h2>
+                <span class="status-badge">● Precisión Activa</span>
+            </div>
+            
+            <div class="setup-box">
+                <label for="accessoryType">¿Qué tipo de accesorio es?</label>
+                <select id="accessoryType">
+                    <option value="gafas">Lentes / Gafas</option>
+                    <option value="sombrero">Gorra / Peluca / Sombrero</option>
+                    <option value="bigote">Bigote / Barba / Perlas</option>
+                    <option value="ojos">Ojos / Lentillas de Color</option>
+                    <option value="arete">Arete / Expansión / Piercing</option>
+                    <option value="nariz">Perforación Nariz (Agujeros)</option>
+                    <option value="chalina">Chalina / Bufanda</option>
+                </select>
+
+                <label for="accessoryInput" class="upload-trigger">➕ Seleccionar PNG</label>
+                <input type="file" id="accessoryInput" accept="image/*">
+            </div>
+
+            <div class="accessories-list" id="accessoriesList"></div>
+
+            <div class="action-footer">
+                <button id="saveBtn" class="btn btn-save">📸 Guardar Foto</button>
+                <button id="clearBtn" class="btn btn-clear">🗑️ Limpiar Todo</button>
+            </div>
+        </div>
+
+        <div class="viewport">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas"></canvas>
+        </div>
+
+    </div>
+
+</body>
+<script src="script.js"></script>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notas por Voz — Sistema Edge/Fog/Cloud</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-icon" id="ledIndicator">🎙️</div>
+        <div>
+          <h1>Sistema de Notas por Voz</h1>
+          <span class="header-sub">Edge · Fog · Cloud — Sin usar las manos</span>
+        </div>
+      </div>
+      <div class="phase-badges">
+        <span class="phase-badge" id="badgeEdge">🧠 EDGE</span>
+        <span class="phase-badge" id="badgeFog">🌫️ FOG</span>
+        <span class="phase-badge" id="badgeCloud">☁️ CLOUD</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Estado principal ───────────────────────────────────── -->
+  <main class="main-layout">
+
+    <!-- Panel izquierdo: controles y estado -->
+    <section class="left-panel">
+
+      <!-- Estado del sistema -->
+      <div class="system-status-card" id="systemCard">
+        <div class="status-orb" id="statusOrb"></div>
+        <div class="status-text">
+          <span class="status-title" id="statusTitle">Sistema en reposo</span>
+          <span class="status-sub"  id="statusSub">Di "Activar Notas" para comenzar</span>
+        </div>
+      </div>
+
+      <!-- Botón de micrófono principal -->
+      <div class="mic-area">
+        <button class="btn-mic" id="btnMic" disabled>
+          <span class="mic-icon">🎙️</span>
+          <span class="mic-label" id="micLabel">Iniciando…</span>
+        </button>
+        <p class="mic-hint" id="micHint">Haz clic para comenzar a escuchar, luego di <strong>"Activar Notas"</strong></p>
+      </div>
+
+      <!-- Visualizador de audio -->
+      <div class="audio-visualizer">
+        <canvas id="waveCanvas" width="340" height="60"></canvas>
+        <div class="viz-label" id="vizLabel">— sin señal —</div>
+      </div>
+
+      <!-- Transcripción en vivo -->
+      <div class="live-transcript-box">
+        <div class="box-header">
+          <span>📝 Transcripción en vivo</span>
+          <span class="transcript-state" id="transcriptState">inactivo</span>
+        </div>
+        <div class="live-text" id="liveText">Esperando activación por palabra clave…</div>
+      </div>
+
+    <div class="voice-commands-help" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 165, 0, 0.2); padding: 12px; border-radius: 8px; margin-bottom: 15px;">
+    <span style="color: #ffa500; font-weight: bold; font-size: 0.85rem; display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
+      🎙️ Guía de Comandos Activos:
+    </span>
+      <ul style="margin: 0; padding-left: 18px; color: #b3b3b3; font-size: 0.8rem; line-height: 1.4;">
+      <li>🟢 <strong>Para guardar:</strong> Di <span style="color: #fff; background: #222; padding: 1px 4px; border-radius: 3px;">"Guardar Reporte"</span> o <span style="color: #fff; background: #222; padding: 1px 4px; border-radius: 3px;">"Finalizar"</span></li>
+      <li>🔴 <strong>Para cancelar y borrar todo:</strong> Di <span style="color: #ff5555; background: #222; padding: 1px 4px; border-radius: 3px;">"Detener"</span> o <span style="color: #ff5555; background: #222; padding: 1px 4px; border-radius: 3px;">"No guardar"</span></li>
+      <li>⚠️ <em>Tip de clase: Si susurras y entiende "de miedo", el sistema lo guardará automáticamente como <strong>DAÑO</strong>.</em></li>
+      </ul>
+    </div>
+
+      <!-- Controles secundarios -->
+      <div class="controls-row">
+        <button class="btn-secondary" id="btnClearAll">🗑️ Limpiar todo</button>
+        <button class="btn-secondary" id="btnExport">📤 Exportar JSON</button>
+        <button class="btn-secondary" id="btnHelp" onclick="toggleHelp()">❓ Ayuda</button>
+      </div>
+
+    </section>
+
+    <!-- Panel derecho: libreta de notas -->
+    <section class="right-panel">
+
+      <div class="notes-header">
+        <h2>📋 Libreta de Inventario</h2>
+        <div class="notes-meta">
+          <span id="notesCount">0 notas</span>
+          <span class="operario-id">Operario: <strong id="operarioId">OP-001</strong></span>
+        </div>
+      </div>
+
+      <!-- Filtro rápido -->
+      <div class="filter-row">
+        <input class="filter-input" type="text" id="filterInput" placeholder="🔍 Buscar en notas…" />
+        <select class="filter-select" id="filterCategory">
+          <option value="">Todas</option>
+          <option value="daño">⚠️ Daño</option>
+          <option value="entrega">📦 Entrega</option>
+          <option value="inventario">📊 Inventario</option>
+          <option value="general">📝 General</option>
+        </select>
+      </div>
+
+      <!-- Lista de notas -->
+      <div class="notes-list" id="notesList">
+        <div class="notes-empty" id="notesEmpty">
+          <span class="empty-icon">🗒️</span>
+          <p>Aún no hay notas registradas.</p>
+          <p class="empty-sub">Di <strong>"Activar Notas"</strong> y dicta tu primer reporte.</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ── Panel de ayuda ─────────────────────────────────────── -->
+  <div class="help-overlay hidden" id="helpOverlay" onclick="toggleHelp()">
+    <div class="help-card" onclick="event.stopPropagation()">
+      <button class="help-close" onclick="toggleHelp()">✕</button>
+      <h3>🎙️ Cómo usar el sistema</h3>
+      <ol class="help-steps">
+        <li><strong>Haz clic en el botón del micrófono</strong> para iniciar la escucha continua.</li>
+        <li>El sistema entra en <em>Fase Edge</em>: escucha pasiva esperando la palabra clave.</li>
+        <li>Di claramente: <code>"Activar Notas"</code> — el LED se pondrá verde 🟢.</li>
+        <li>Dicta tu reporte de inventario en voz natural.</li>
+        <li>Tras <strong>2 segundos de silencio</strong>, la nota se guarda automáticamente.</li>
+        <li>La nota aparece en la libreta con fecha, hora e ID de operario.</li>
+      </ol>
+      <div class="help-tip">
+        💡 <strong>Tip:</strong> Habla despacio y con claridad. La palabra clave no distingue mayúsculas.
+      </div>
+      <div class="help-arch">
+        <h4>Arquitectura del sistema</h4>
+        <div class="arch-flow">
+          <span class="arch-node edge">🧠 EDGE<br/><small>Wake Word</small></span>
+          <span class="arch-arrow">→</span>
+          <span class="arch-node fog">🌫️ FOG<br/><small>Grabación</small></span>
+          <span class="arch-arrow">→</span>
+          <span class="arch-node cloud">☁️ CLOUD<br/><small>STT + DB</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast de notificaciones ────────────────────────────── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

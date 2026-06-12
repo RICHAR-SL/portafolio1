@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizarra Virtual con MediaPipe</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas"></canvas>
+
+        <div class="controls">
+            <button id="saveBtn">Guardar Pizarra</button>
+            <button id="clearBtn">Limpiar Pizarra</button>
+            <label for="bgInput" class="upload-label">Subir Plantilla</label>
+            <input type="file" id="bgInput" accept="image/*">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

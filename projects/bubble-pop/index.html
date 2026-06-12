@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sede Huancayo — Pop Bubbles AR Neon Pro</title>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-dark: #070709;
+      --bg-panel: #0f0f13;
+      --neon-blue: #00f0ff;
+      --neon-green: #39ff14;
+      --neon-red: #ff073a;
+      --text-muted: #71717a;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-dark);
+      color: #fff;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* BARRA SUPERIOR DE PUNTUACIONES */
+    .scoreboard {
+      display: flex;
+      width: 800px;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--bg-panel);
+      padding: 14px 24px;
+      border-radius: 12px 12px 0 0;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-sizing: border-box;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 1px; font-weight: bold; }
+    .stat-val { font-size: 1.8rem; font-weight: bold; font-family: monospace; }
+    #scoreDisplay { color: var(--neon-blue); }
+    #livesDisplay { letter-spacing: 2px; font-size: 1.4rem; }
+
+    /* CONTENEDOR DEL JUEGO (800x600) */
+    .game-wrapper {
+      position: relative;
+      width: 800px;
+      height: 600px;
+      background-color: #0c0c0e;
+      border-radius: 0 0 12px 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    #webcam {
+      display: none; /* Captura oculta en segundo plano */
+    }
+
+    #gameCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 800px;
+      height: 600px;
+      z-index: 2;
+      /* REMOVIDO EL SCALEX DEL CSS PARA MANEJAR LA INVERSIÓN DIRECTAMENTE EN JAVASCRIPT EXCLUSIVO */
+    }
+
+    /* BOTÓN CENTRAL DE INICIO */
+    .overlay-ui {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 80%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #btnStart {
+      padding: 16px 36px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      color: #000;
+      background-color: var(--neon-green);
+      box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    #btnStart:hover:not(:disabled) {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(57, 255, 20, 0.7);
+    }
+
+    #btnStart:disabled {
+      background-color: #27272a;
+      color: var(--text-muted);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .footer-instructions {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 15px;
+      max-width: 600px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scoreboard">
+    <div class="stat">
+      <span class="stat-label">PUNTAJE:</span>
+      <span id="scoreDisplay" class="stat-val">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">VIDAS:</span>
+      <span id="livesDisplay" class="stat-val">❤️❤️❤️</span>
+    </div>
+  </div>
+
+  <div class="game-wrapper">
+    <video id="webcam"></video>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    
+    <div class="overlay-ui">
+      <button id="btnStart">Cargando Tracker...</button>
+    </div>
+  </div>
+
+  <div class="footer-instructions">
+    <strong>Actualización de Precisión:</strong> Inversión de coordenadas unificada y tamaño de burbuja ampliado.
+    <br>Une tu dedo <strong>pulgar e índice</strong> exactamente sobre los círculos flotantes para explotarlos.
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

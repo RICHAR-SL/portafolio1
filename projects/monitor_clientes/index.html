@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sede Huancayo — Monitor de Afluencia Edge AI</title>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #121214;
+      --bg-card: #1a1a1e;
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    /* Área del Procesador de Video (Edge) */
+    .video-panel {
+      background-color: var(--bg-card);
+      border-radius: 12px;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 640px;
+      height: 480px;
+      background-color: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    /* Forzamos que la cámara y el lienzo de dibujo se superpongan exactamente */
+    #webcam {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 640px;
+      height: 480px;
+      z-index: 1;
+      transform: scaleX(-1); /* Efecto espejo para comodidad del operario */
+    }
+
+    #canvasOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 640px;
+      height: 480px;
+      z-index: 2;
+      transform: scaleX(-1); /* Sincronizado con el espejo del video */
+    }
+
+    /* Panel de Control de Aforo (Dashboard) */
+    .dashboard-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .counter-box {
+      font-size: 5rem;
+      font-weight: bold;
+      color: var(--text-main);
+      margin: 10px 0;
+    }
+
+    #btnToggle {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      background-color: var(--accent-green);
+      transition: all 0.2s ease;
+    }
+
+    #btnToggle:disabled {
+      background-color: #3f3f46;
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    .help-box {
+      background: rgba(255, 165, 0, 0.03);
+      border: 1px solid rgba(255, 165, 0, 0.2);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .help-box strong { color: #ffa500; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="video-panel">
+      <h2 style="margin-top: 0; font-size: 1.2rem; color: var(--text-muted);">🎥 Procesamiento de Video Local (Edge)</h2>
+      <div class="video-wrapper">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="canvasOverlay" width="640" height="480"></canvas>
+      </div>
+    </div>
+
+    <div class="dashboard-panel">
+      <div id="statusCard" class="card">
+        <h2 style="margin: 0; font-size: 1rem; letter-spacing: 1px;">SISTEMA EN ESPERA</h2>
+        <div id="counterDisplay" class="counter-box">0</div>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Clientes dentro del local</p>
+      </div>
+
+      <button id="btnToggle">Cargando IA...</button>
+
+      <div class="help-box">
+        <strong>⚙️ Especificaciones Industriales:</strong>
+        <p style="margin: 5px 0 0 0; line-height: 1.4;">
+          Al presionar detener, el sistema consolida el conteo del turno de forma inmutable, realiza el autoguardado en el almacenamiento de la máquina y descarga el lote en formato binario <strong>JSON</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

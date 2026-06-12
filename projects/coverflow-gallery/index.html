@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería Interactiva — Gestos Espaciales</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- TensorFlow.js Core -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+  <!-- TensorFlow.js pose-detection (MoveNet Lightning) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js"></script>
+</head>
+<body>
+
+  <!-- ── Encabezado ─────────────────────────────────────────── -->
+  <header class="site-header">
+    <span class="header-eyebrow">Galería de Arte Digital</span>
+    <h1 class="header-title">Colección Inmersiva</h1>
+    <p class="header-sub">Extiende tu mano para navegar · Sin contacto</p>
+  </header>
+
+  <!-- ── Carrusel ───────────────────────────────────────────── -->
+  <main class="carousel-wrapper" aria-label="Carrusel de obras">
+    <div class="carousel" id="carousel">
+
+      <article class="card" data-index="0">
+        <div class="card-art">🌊</div>
+        <div class="card-body">
+          <span class="card-num">01</span>
+          <h2 class="card-title">Mar Profundo</h2>
+          <p class="card-meta">Óleo digital · 2024</p>
+        </div>
+      </article>
+
+      <article class="card" data-index="1">
+        <div class="card-art">🔥</div>
+        <div class="card-body">
+          <span class="card-num">02</span>
+          <h2 class="card-title">Llama Viva</h2>
+          <p class="card-meta">Generativo · 2024</p>
+        </div>
+      </article>
+
+      <article class="card central" data-index="2">
+        <div class="card-art">🌌</div>
+        <div class="card-body">
+          <span class="card-num">03</span>
+          <h2 class="card-title">Cosmos Interior</h2>
+          <p class="card-meta">IA + Acuarela · 2024</p>
+        </div>
+      </article>
+
+      <article class="card" data-index="3">
+        <div class="card-art">🌿</div>
+        <div class="card-body">
+          <span class="card-num">04</span>
+          <h2 class="card-title">Raíz Verde</h2>
+          <p class="card-meta">Fotografía aumentada · 2024</p>
+        </div>
+      </article>
+
+      <article class="card" data-index="4">
+        <div class="card-art">⚡</div>
+        <div class="card-body">
+          <span class="card-num">05</span>
+          <h2 class="card-title">Tormenta Eléctrica</h2>
+          <p class="card-meta">Fractal · 2024</p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Indicadores de posición -->
+    <div class="dots" id="dots" role="tablist" aria-label="Posición en el carrusel">
+      <span class="dot" role="tab" aria-label="Obra 1"></span>
+      <span class="dot" role="tab" aria-label="Obra 2"></span>
+      <span class="dot active" role="tab" aria-label="Obra 3 (activa)"></span>
+      <span class="dot" role="tab" aria-label="Obra 4"></span>
+      <span class="dot" role="tab" aria-label="Obra 5"></span>
+    </div>
+  </main>
+
+  <!-- ── Visor de cámara + estado ──────────────────────────── -->
+  <section class="vision-panel" aria-label="Panel de visión por computadora">
+
+    <div class="vision-feed">
+      <video id="webcam" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+      <!-- Indicador de gesto activo -->
+      <div class="gesture-badge" id="gestureBadge">—</div>
+    </div>
+
+    <div class="vision-status">
+      <div class="status-row">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-label" id="statusLabel">Iniciando cámara…</span>
+      </div>
+      <div class="hint-row" id="hintRow">
+        <span class="hint">👈 Mano derecha hacia la izquierda → siguiente</span>
+        <span class="hint">👉 Mano izquierda hacia la derecha → anterior</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── Pie ────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>MoveNet Lightning · TensorFlow.js · Sin contacto</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

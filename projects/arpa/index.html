@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arpa Láser — Instrumento Gestual</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Tone.js — Síntesis de audio web -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- MediaPipe Hands -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- ── Encabezado ──────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="eyebrow">Instalación de Arte Digital</span>
+      <h1>Arpa <em>Láser</em></h1>
+      <p class="tagline" id="statusMsg">Toca <kbd>INICIAR</kbd> para activar la cámara</p>
+    </div>
+    <button class="btn-start" id="btnStart">▶ INICIAR</button>
+  </header>
+
+  <!-- ── Escena principal ────────────────────────────────────── -->
+  <div class="scene-wrapper">
+
+    <!-- Barra de volumen lateral -->
+    <aside class="vol-panel" aria-label="Control de volumen">
+      <span class="vol-label top">🔊</span>
+      <div class="vol-track">
+        <div class="vol-fill" id="volFill"></div>
+        <div class="vol-thumb" id="volThumb"></div>
+      </div>
+      <span class="vol-label bot">🔇</span>
+      <span class="vol-pct" id="volPct">—</span>
+    </aside>
+
+    <!-- Cuerdas del arpa: 1 por dedo, 5 en total -->
+    <main class="harp-stage" id="harpStage">
+      <!-- generadas dinámicamente por app.js -->
+    </main>
+
+    <!-- Feed de cámara + canvas overlay -->
+    <div class="cam-box">
+      <video id="webcam" autoplay muted playsinline></video>
+      <canvas id="overlay"></canvas>
+      <div class="pinch-badge" id="pinchBadge">🤏 PINZA VOL</div>
+    </div>
+
+  </div>
+
+  <!-- ── Leyenda actualizada ─────────────────────────────────── -->
+  <footer class="legend">
+    <span>🖐️ <strong>Mano derecha</strong> — cada dedo cierra su nota: 👍Do 👆Re 🖕Mi 💍Fa 🤙Sol</span>
+    <span>🤏 <strong>Mano izquierda</strong> — pinza pulgar+índice controla el volumen</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
